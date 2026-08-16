@@ -60,7 +60,10 @@ func ExceedanceRate(readings []parse.Reading, pollutant string, limit float64) (
 	}
 	count := 0
 	for _, r := range readings {
-		v, _ := pollutantValue(r, pollutant)
+		v, err := pollutantValue(r, pollutant)
+		if err != nil {
+			return 0, err
+		}
 		if v > limit {
 			count++
 		}
